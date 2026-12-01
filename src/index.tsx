@@ -317,6 +317,7 @@ function QuterCanvas({
                 y: geometry.clear.y / moduleUnit - margin,
                 width: geometry.clear.width / moduleUnit,
                 height: geometry.clear.height / moduleUnit,
+                radius: geometry.clear.radius / moduleUnit,
               }
             : undefined,
           filter,

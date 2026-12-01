@@ -178,6 +178,11 @@ export function buildQR(props: QRCodeOptions): QRGeometry {
             y: r2(layout.clearY),
             width: r2(layout.clearWidth),
             height: r2(layout.clearHeight),
+            radius: r2(
+              (clampRadius(logo?.radius) *
+                Math.min(layout.clearWidth, layout.clearHeight)) /
+                2,
+            ),
           }
         : undefined,
     logo: drawn

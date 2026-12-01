@@ -170,6 +170,8 @@ export function QRCode({
                 y={geometry.clear.y}
                 width={geometry.clear.width}
                 height={geometry.clear.height}
+                rx={geometry.clear.radius}
+                ry={geometry.clear.radius}
                 fill="black"
               />
             </Mask>

@@ -49,7 +49,13 @@ interface QuterPixelOptions {
   coreSize?: number;
   minCoreSize?: number;
   dotStyle?: 'square' | 'circle' | 'rounded';
-  clear?: { x: number; y: number; width: number; height: number };
+  clear?: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    radius?: number;
+  };
   filter: QuterFilter;
   backgroundColor: readonly [number, number, number];
   backgroundAlpha: number;
@@ -87,12 +93,33 @@ export function blendQuterPixels(
     const dy = Math.max(Math.abs(y - 0.5) - (coreSize / 2 - radius), 0);
     return dx ** 2 + dy ** 2 <= radius ** 2;
   };
-  const isCleared = (moduleX: number, moduleY: number) =>
-    options.clear !== undefined &&
-    moduleX >= options.clear.x &&
-    moduleY >= options.clear.y &&
-    moduleX < options.clear.x + options.clear.width &&
-    moduleY < options.clear.y + options.clear.height;
+  const isCleared = (moduleX: number, moduleY: number) => {
+    const clear = options.clear;
+    if (
+      !clear ||
+      moduleX < clear.x ||
+      moduleY < clear.y ||
+      moduleX >= clear.x + clear.width ||
+      moduleY >= clear.y + clear.height
+    ) {
+      return false;
+    }
+
+    const radius = Math.min(
+      clear.radius ?? 0,
+      clear.width / 2,
+      clear.height / 2,
+    );
+    const nearestX = Math.max(
+      clear.x + radius,
+      Math.min(moduleX, clear.x + clear.width - radius),
+    );
+    const nearestY = Math.max(
+      clear.y + radius,
+      Math.min(moduleY, clear.y + clear.height - radius),
+    );
+    return (moduleX - nearestX) ** 2 + (moduleY - nearestY) ** 2 <= radius ** 2;
+  };
   const isFinder = (cellX: number, cellY: number) =>
     (cellX < 8 && cellY < 8) ||
     (cellX >= matrixSize - 8 && cellY < 8) ||

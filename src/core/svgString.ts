@@ -240,7 +240,7 @@ export function toSVGString(props: SVGStringOptions): string {
     svg +=
       `<defs><mask id="${maskId}">` +
       `<rect width="${viewBox}" height="${viewBox}" fill="white"/>` +
-      `<rect x="${clear.x}" y="${clear.y}" width="${clear.width}" height="${clear.height}" fill="black"/>` +
+      `<rect x="${clear.x}" y="${clear.y}" width="${clear.width}" height="${clear.height}" rx="${clear.radius}" ry="${clear.radius}" fill="black"/>` +
       `</mask></defs>`;
   }
 

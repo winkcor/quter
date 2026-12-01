@@ -27,6 +27,17 @@ describe("QRCode", () => {
     expect(markup).toContain("Example QR code");
   });
 
+  it("rounds the cleared area behind a logo with its corner radius", () => {
+    const markup = renderToStaticMarkup(
+      <QRCode
+        value="https://example.com"
+        logo={{ src: "/brand.png", radius: 0.5 }}
+      />,
+    );
+
+    expect(markup).toMatch(/<mask[^>]*>[\s\S]*?<rect[^>]*rx="[1-9]/);
+  });
+
   it("renders a separate background fill for each finder pattern", () => {
     const markup = renderToStaticMarkup(
       <QRCode

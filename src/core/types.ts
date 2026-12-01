@@ -166,7 +166,7 @@ export interface QRGeometry {
   /** The three finder patterns: top left, top right, bottom left. */
   finders: QRFinder[];
   /** Area to cut out of `modules` and `finders`, present when dots hide behind the logo. */
-  clear?: QRRect;
+  clear?: QRRect & { radius: number };
   /** Present when a logo is drawn. */
   logo?: QRLogoGeometry;
   /** Developer-facing notes, such as a logo that was clamped to fit. */
