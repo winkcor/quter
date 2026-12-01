@@ -1,6 +1,6 @@
 {
   "name": "@winkcor/quter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packageManager": "pnpm@12.23.0",
   "description": "Framework-neutral artistic QR codes with React, Vue, and vanilla JavaScript adapters.",
   "type": "module",
